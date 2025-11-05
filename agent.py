@@ -405,7 +405,6 @@ async def entrypoint(ctx: JobContext):
             model="nova-2-general",  # fast, accurate STT
             language="en",  # Explicit language for faster processing
             interim_results=True,  # Start processing immediately
-            endpointing=200,  # Faster turn-taking (default 300ms)
             smart_format=True,
             punctuate=True,
         ),
@@ -413,7 +412,6 @@ async def entrypoint(ctx: JobContext):
             model="gpt-4o-mini",  # 50% faster, 88% cheaper - perfect for conversational tasks
             api_key=openai_api_key,
             temperature=0.3,  # Slightly higher for natural responses
-            stream=True,  # Enable streaming for 40% perceived latency improvement
         ),
         tts=openai.TTS(
             voice="alloy",  # OpenAI voice options: alloy, echo, fable, onyx, nova, shimmer
